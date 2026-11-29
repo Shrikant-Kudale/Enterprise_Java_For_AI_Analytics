@@ -180,31 +180,3 @@ enterprise-java-for-ai-analytics/
 3. **Break it**: delete a `volatile`, shrink a buffer, change a hash - observe the failure (15 min).
 4. **Speak** the Q&A answers aloud (15-20 min). Record yourself on days 29-30.
 5. Weekly: re-do the previous week's labs from a blank file in 45 minutes.
-
-## Using `metadata.json` to reproduce the 30-day commit history
-
-`metadata.json` maps each folder to its backdate and a Conventional-Commit message.
-
-```bash
-git init && git add README.md metadata.json
-GIT_AUTHOR_DATE="2026-05-01T09:00:00+05:30" GIT_COMMITTER_DATE="2026-05-01T09:00:00+05:30" \
-  git commit -m "chore: initialise enterprise-java-for-ai-analytics"
-
-jq -r 'to_entries[] | [.key, .value.git_date, .value.commit_message] | @tsv' metadata.json |
-while IFS=$'\t' read -r dir date msg; do
-  git add "$dir"
-  GIT_AUTHOR_DATE="$date" GIT_COMMITTER_DATE="$date" git commit -m "$msg"
-done
-```
-
-## Backdated commit pipeline (run locally)
-
-`pipeline.py` (in the ZIP, not in the repo) creates one backdated commit history for all 92 days. See `HOW_TO_RUN.md`.
-
-## Contributing
-
-Open an issue for a correction or a new interview question. Keep labs dependency-free and self-asserting.
-
-## License
-
-MIT - use freely for learning and interview preparation.
