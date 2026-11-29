@@ -166,7 +166,6 @@ Get-ChildItem -Directory day-* | ForEach-Object { Push-Location $_; $s = (Get-Ch
 ```
 enterprise-java-for-ai-analytics/
 |-- README.md
-|-- metadata.json                  # folder -> backdate + commit message
 |-- day-01-jvm-memory-and-jit/
 |   |-- notes.md                   # concepts, memory architecture, edge cases, Q&A
 |   `-- JvmMemoryAndJit.java       # production-style lab: main + assertions + benchmark
